@@ -6,6 +6,7 @@ import { LearnPage } from './pages/LearnPage';
 import { StrategiesPage } from './pages/StrategiesPage';
 import { PracticePage } from './pages/PracticePage';
 import { QuizPage } from './pages/QuizPage';
+import { JobSearchPage } from './pages/JobSearchPage';
 import type { QuizResult, UserProgress } from './types/options';
 
 const PROGRESS_STORAGE_KEY = 'options-academy-progress';
@@ -89,6 +90,8 @@ function App() {
             onQuizComplete={handleQuizComplete}
           />
         );
+      case 'jobs':
+        return <JobSearchPage />;
       default:
         return <HomePage onNavigate={setCurrentPage} />;
     }
