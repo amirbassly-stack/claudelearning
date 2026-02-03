@@ -1,7 +1,7 @@
 // Navigation Component
-import { BookOpen, BarChart3, TrendingUp, HelpCircle, Home } from 'lucide-react';
+import { BookOpen, BarChart3, TrendingUp, HelpCircle, Home, Briefcase } from 'lucide-react';
 
-export type Page = 'home' | 'learn' | 'strategies' | 'practice' | 'quiz';
+export type Page = 'home' | 'learn' | 'strategies' | 'practice' | 'quiz' | 'jobs';
 
 interface NavigationProps {
   currentPage: Page;
@@ -14,6 +14,7 @@ const navItems = [
   { id: 'strategies' as Page, label: 'Strategies', icon: BarChart3 },
   { id: 'practice' as Page, label: 'Practice', icon: TrendingUp },
   { id: 'quiz' as Page, label: 'Quiz', icon: HelpCircle },
+  { id: 'jobs' as Page, label: 'Jobs', icon: Briefcase },
 ];
 
 export function Navigation({ currentPage, onNavigate }: NavigationProps) {
