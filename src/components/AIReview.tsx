@@ -7,63 +7,13 @@ interface AIReviewProps {
   articlesCount: number;
 }
 
-interface ArticleScore {
-  clarity: number;
-  completeness: number;
-  structure: number;
-  assumptions: number;
-  examples: number;
-  tone: number;
-  actionability: number;
-}
-
-interface Problem {
-  dimension: string;
-  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM';
-  issue: string;
-  location: string;
-}
-
-interface RewriteSuggestion {
-  before: string;
-  after: string;
-  why_better: string;
-}
-
-interface ArticleReview {
-  article_number: number;
-  title: string;
-  category: string;
-  overall_score: number;
-  priority: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
-  estimated_fix_time_minutes: number;
-  scores: ArticleScore;
-  problems: Problem[];
-  top_3_fixes: string[];
-  rewrite_suggestions: RewriteSuggestion;
-}
-
-interface KBWideIssues {
-  terminology_inconsistencies: string[];
-  coverage_gaps: string[];
-  redundant_content: string[];
-  structure_inconsistencies: string;
-}
-
-interface ROIEstimate {
-  estimated_support_tickets_prevented_per_month: number;
-  estimated_time_to_fix_all_critical: string;
-  expected_kb_score_after_fixes: number;
-}
-
 interface ReviewResult {
-  overall_kb_score: number;
-  total_articles: number;
-  critical_issues_count: number;
-  articles: ArticleReview[];
-  kb_wide_issues: KBWideIssues;
-  industry_recommendations: string[];
-  roi_estimate: ROIEstimate;
+  overall_score: number;
+  summary: string;
+  strengths: string[];
+  improvements: string[];
+  industry_specific: string[];
+  recommendations: string[];
 }
 
 export default function AIReview({ getToken, articlesCount }: AIReviewProps) {
@@ -72,8 +22,6 @@ export default function AIReview({ getToken, articlesCount }: AIReviewProps) {
   const [error, setError] = useState('');
   const [industry, setIndustry] = useState('');
   const [showReview, setShowReview] = useState(false);
-  const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'priority' | 'kb-wide' | 'roi'>('priority');
 
   const handleReview = async () => {
     if (!industry.trim()) {

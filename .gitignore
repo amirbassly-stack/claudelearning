@@ -1,3 +1,11 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+.next
+
 # Logs
 logs
 *.log
@@ -7,9 +15,14 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Database
+database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# Environment
+.env
+.env.local
 *.local
 
 # Editor directories and files

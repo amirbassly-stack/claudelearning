@@ -4,14 +4,13 @@ import { signToken } from '@/lib/auth/jwt';
 import { createUser, getUserByEmail, createKBInstance, createTheme } from '@/lib/db';
 import { PRESET_THEMES } from '@/lib/db/schema';
 import { generateUniqueSlug } from '@/lib/utils/slugify';
-import type { SignupRequest, AuthResponse, ErrorResponse } from '@/types/auth';
+import type { AuthResponse, ErrorResponse } from '@/types/auth';
 
 export async function POST(request: NextRequest) {
   try {
-    const body: SignupRequest = await request.json();
+    const body = await request.json();
     const { email, password, name } = body;
 
-    // Validate input
     if (!email || !password) {
       return NextResponse.json(
         { error: 'Email and password are required' } as ErrorResponse,
@@ -26,7 +25,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if user already exists
     const existingUser = getUserByEmail(email);
     if (existingUser) {
       return NextResponse.json(
@@ -35,24 +33,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Hash password
     const passwordHash = await hashPassword(password);
-
-    // Create user
     const user = createUser(email, passwordHash, name || null);
 
-    // Create KB instance for user
     const kbName = name ? `${name}'s Knowledge Base` : 'My Knowledge Base';
     const slug = generateUniqueSlug(kbName);
     const kbInstance = createKBInstance(user.id, slug, kbName, `Welcome to ${kbName}`);
 
-    // Create default theme for KB
     createTheme(kbInstance.id, PRESET_THEMES.default);
 
-    // Generate JWT token
     const token = signToken({ userId: user.id, email: user.email });
 
-    // Return user data and token
     const response: AuthResponse = {
       user: {
         id: user.id,
